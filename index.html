@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRANAV YELKOOR V. // VLSI &amp; Electronics Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(172, 136, 136, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #ffb3b3;
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.15);
+            transform: translateY(-4px);
+        }
+        .circuit-trace {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #dc143c, transparent);
+            height: 1px;
+            width: 100px;
+            opacity: 0.3;
+            animation: trace 8s infinite linear;
+        }
+        @keyframes trace {
+            0% { transform: translateX(-100%) translateY(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateX(1000%) translateY(0); opacity: 0; }
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 179, 179, 0.5);
+        }
+        .meter-segment {
+            height: 8px;
+            width: 4px;
+            margin-right: 2px;
+            background-color: #1c1b1b;
+            transition: background-color 0.5s ease;
+        }
+        .meter-segment.active {
+            background-color: #dc143c;
+            box-shadow: 0 0 8px #dc143c;
+        }
+        .node-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 20, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0); }
+        }
+        .neon-glow-hover:hover {
+            box-shadow: 0 0 25px rgba(220, 20, 60, 0.4), inset 0 0 15px rgba(220, 20, 60, 0.1);
+            border-color: #dc143c;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#ffb4a8",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-container": "#fff1f0",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "outline": "#ac8888",
+                      "error-container": "#93000a",
+                      "background": "#131313",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-tint": "#ffb3b3",
+                      "surface-container-highest": "#353534",
+                      "surface-container": "#201f1f",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-dim": "#131313",
+                      "primary": "#ffb3b3",
+                      "on-primary-fixed-variant": "#920022",
+                      "surface-container-low": "#1c1b1b",
+                      "on-tertiary": "#313030",
+                      "on-primary": "#680015",
+                      "primary-fixed-dim": "#ffb3b3",
+                      "tertiary": "#c8c6c5",
+                      "secondary-container": "#920703",
+                      "on-surface-variant": "#e6bdbc",
+                      "on-secondary-container": "#ff9a8a",
+                      "on-surface": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "tertiary-fixed": "#e5e2e1",
+                      "surface": "#131313",
+                      "secondary-fixed-dim": "#ffb4a8",
+                      "primary-fixed": "#ffdad9",
+                      "outline-variant": "#5c3f3f",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-container": "#f6f3f3",
+                      "inverse-on-surface": "#313030",
+                      "on-secondary-fixed-variant": "#920703",
+                      "surface-variant": "#353534",
+                      "tertiary-container": "#706f6f",
+                      "on-secondary": "#690000",
+                      "secondary-fixed": "#ffdad4",
+                      "primary-container": "#dc143c",
+                      "on-primary-fixed": "#40000a",
+                      "on-error": "#690005",
+                      "on-background": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed": "#410000",
+                      "inverse-primary": "#bf0030",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "container-max": "1200px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "technical-code": ["JetBrains Mono"],
+                      "label-caps": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "technical-code": ["14px", {"lineHeight": "1.5", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body-md text-on-background">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(146,7,3,0.1)]">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-sm tracking-tighter text-primary drop-shadow-[0_0_10px_rgba(255,179,179,0.5)]">PYV_ENGINEERING</div>
+<div class="hidden md:flex gap-8 items-center font-technical-code text-label-caps">
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#lab">Lab</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#vision">Vision</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-bold hover:brightness-110 transition-all active:scale-95">RESUME</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<!-- Simulated animated circuit traces -->
+<div class="circuit-trace" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+<div class="circuit-trace" style="top: 40%; left: -5%; animation-delay: 2s;"></div>
+<div class="circuit-trace" style="top: 70%; left: 15%; animation-delay: 4s;"></div>
+<div class="circuit-trace" style="top: 85%; left: 0%; animation-delay: 1s;"></div>
+</div>
+<div class="container mx-auto px-margin-desktop relative z-10">
+<div class="max-w-3xl">
+<p class="font-technical-code text-primary text-label-caps mb-4 tracking-[0.2em] opacity-80">INITIATING SYSTEM ARCHITECTURE</p>
+<h1 class="font-display-lg text-[84px] leading-none mb-6 glow-text">PRANAV YELKOOR V</h1><div class="mb-8 inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/30 rounded-full font-technical-code text-label-caps text-primary"><span class="material-symbols-outlined text-sm">verified</span> FIRST YEAR STUDENT</div>
+<h2 class="font-headline-md text-on-surface-variant mb-10 border-l-4 border-primary pl-6">
+                    Electronics Engineering | <span class="text-primary">VLSI Design &amp; Technology</span> Student
+                </h2>
+<div class="flex flex-wrap gap-6">
+<a class="group relative px-8 py-4 bg-primary-container text-on-primary-container font-technical-code text-label-caps overflow-hidden" href="#projects">
+<span class="relative z-10">VIEW PROJECTS</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500"></div>
+</a>
+<a class="px-8 py-4 border border-primary text-primary font-technical-code text-label-caps hover:bg-primary/10 transition-all" href="#contact">
+                        CONTACT ME
+                    </a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+<span class="material-symbols-outlined text-primary text-4xl">keyboard_double_arrow_down</span>
+</div>
+</header>
+<!-- About Me Section -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="aspect-square glass-card overflow-hidden relative opacity-100 ring-4 ring-primary/40 shadow-[0_0_30px_rgba(255,179,179,0.3)]">
+<img alt="Student Profile Photo" class="w-full h-full object-cover grayscale opacity-80" src="WhatsApp Image 2026-06-05 at 1.47.59 AM.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<!-- Decorative circuit node -->
+<div class="absolute -bottom-6 -right-6 w-24 h-24 border-r-2 border-b-2 border-primary"></div>
+<div class="absolute -top-6 -left-6 w-24 h-24 border-l-2 border-t-2 border-primary"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-primary mb-8 flex items-center gap-4">
+<span class="material-symbols-outlined">memory</span>
+                        SYSTEM_OVERVIEW
+                    </h3>
+<p class="font-body-lg text-on-surface-variant mb-12 leading-relaxed">
+                        I am a dedicated Electronics and VLSI Design student focused on the intersection of hardware efficiency and architectural precision. My work revolves around creating robust semiconductor solutions and mastering the intricacies of chip design for the next generation of performance computing.
+                    </p>
+<div class="grid grid-cols-2 gap-8">
+<div class="p-6 glass-card border-l-4 border-l-primary opacity-100">
+<div class="text-[42px] font-bold text-primary mb-1 glow-text">01</div>
+<div class="font-technical-code text-label-caps opacity-60">SEMESTER</div>
+</div>
+<div class="p-6 glass-card border-l-4 border-l-primary opacity-100">
+<div class="text-[42px] font-bold text-primary mb-1 glow-text">01</div>
+<div class="font-technical-code text-label-caps opacity-60">PROJECTS</div>
+</div>
+<div class="p-6 glass-card border-l-4 border-l-primary opacity-100">
+<div class="text-[42px] font-bold text-primary mb-1 glow-text">01</div>
+<div class="font-technical-code text-label-caps opacity-60">SKILLS</div>
+</div>
+<div class="p-6 glass-card border-l-4 border-l-primary opacity-100">
+<div class="text-[42px] font-bold text-primary mb-1 glow-text">01</div>
+<div class="font-technical-code text-label-caps opacity-60">CERTIFICATIONS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-24 relative" id="skills">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<h3 class="font-headline-md text-primary mb-16 text-center">CORE_COMPETENCIES</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter"><!-- VLSI - Prioritized -->
+<div class="glass-card p-8 group border-primary/40 border-2">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">settings_input_component</span>
+<h4 class="font-headline-sm mb-6 text-on-surface">VLSI Design</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">VERILOG_HDL</span>
+<span class="">80%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment"></div><div class="meter-segment"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">CMOS_LAYOUT</span>
+<span class="">70%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment"></div><div class="meter-segment"></div><div class="meter-segment"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- FPGA / Digital Logic -->
+<div class="glass-card p-8">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">memory</span>
+<h4 class="font-headline-sm mb-6 text-on-surface">Digital Architecture</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">LOGIC_DESIGN</span>
+<span class="">95%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">FPGA_PROTOTYPING</span>
+<span class="">60%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment"></div><div class="meter-segment"></div><div class="meter-segment"></div><div class="meter-segment"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Electronics -->
+<div class="glass-card p-8">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">bolt</span>
+<h4 class="font-headline-sm mb-6 text-on-surface">Electronics</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">ANALOG_CIRCUITS</span>
+<span class="">90%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Programming -->
+<div class="glass-card p-8">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">terminal</span>
+<h4 class="font-headline-sm mb-6 text-on-surface">Software</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between font-technical-code text-[11px] mb-2">
+<span class="">EMBEDDED_C</span>
+<span class="">85%</span>
+</div>
+<div class="flex">
+<div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment active"></div><div class="meter-segment"></div><div class="meter-segment"></div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+<!-- Technical Specializations Section -->
+<section class="py-24 bg-surface-container-low" id="specializations">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<h3 class="font-technical-code text-primary text-headline-md mb-20 text-center tracking-widest">TECHNICAL_SPECIALIZATIONS</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1: RTL Design & Verification -->
+<div class="glass-card neon-glow-hover p-10 flex flex-col items-center text-center opacity-100 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl">terminal</span>
+</div>
+<h4 class="font-technical-code text-headline-sm text-primary mb-6">RTL Design &amp; Verification</h4>
+<p class="text-on-surface-variant leading-relaxed">
+                        Focused on <span class="text-on-surface font-bold">Verilog HDL</span>, Testbench architecture, and cycle-accurate functional simulation for robust hardware performance.
+                    </p>
+<div class="mt-8 flex gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+</div>
+</div>
+<!-- Card 2: Digital Logic Synthesis -->
+<div class="glass-card neon-glow-hover p-10 flex flex-col items-center text-center opacity-100 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl">schema</span>
+</div>
+<h4 class="font-technical-code text-headline-sm text-primary mb-6">Digital Logic Synthesis</h4>
+<p class="text-on-surface-variant leading-relaxed">
+                        Highlighting <span class="text-on-surface font-bold">gate-level optimization</span>, power-area-timing trade-offs, and sophisticated logic mapping techniques.
+                    </p>
+<div class="mt-8 flex gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+</div>
+</div>
+<!-- Card 3: Semiconductor Physics -->
+<div class="glass-card neon-glow-hover p-10 flex flex-col items-center text-center opacity-100 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl">waves</span>
+</div>
+<h4 class="font-technical-code text-headline-sm text-primary mb-6">Semiconductor Physics</h4>
+<p class="text-on-surface-variant leading-relaxed">
+                        Focusing on <span class="text-on-surface font-bold">MOSFET characteristics</span>, charge transport mechanisms, and sub-nanometer fabrication challenges.
+                    </p>
+<div class="mt-8 flex gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects & Lab Section -->
+<section class="py-24" id="projects">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<h3 class="font-headline-md text-primary mb-16">PROJECT_REPOSITORIES</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-24">
+<!-- Project 1 -->
+<div class="glass-card group overflow-hidden opacity-100">
+<div class="h-64 overflow-hidden relative">
+<img alt="Smart Attendance System" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALm20Ke5u-fZyi3jYwzGEaHVCeakw_l_V3Q96tOwkB1HHuQsDQjSGHnS-TZZ1VPBoeDsf1piRNEDvRvXsGmUxeeemqUlooUrspNAAjDuunGEO3hlBWHtWSE3yW4Zsvqg1gFKOPOURgx2B5zsjC1sqLHVgh5fn6DUI35M6z9DukGD67_8z6uWYn4UlaNPMV9kTm5tG995V5lxB_7fw07cVsNlJB60CSB5NYbwrDzdsgQzp1bkSovB0c2PYx2GKsMjGrV05UDDsaCcEX"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline-sm text-on-surface">Smart Attendance System</h4>
+<span class="font-technical-code text-primary text-[10px] border border-primary px-2 py-1">EMBEDDED</span>
+</div>
+<p class="text-on-surface-variant mb-6">IoT-based attendance tracking utilizing RFID and Wi-Fi modules for real-time cloud logging.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">link</span>
+<span class="material-symbols-outlined text-primary">code</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card group overflow-hidden opacity-100">
+<div class="h-64 overflow-hidden relative">
+<img alt="Verilog Counter" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWlJXFlG12xvrt-2FjsX_Dblu1TmJ-_qyg_TYj9jRGcdMIVw_oR71YSpK3aUSquqp-5Pt_1usKn3TiBkgRVJ7ZnFvCjWXtNuUsxoudya7rZvQfKRAzg57SueGzTRFLtJBcGVeG8Vhf3rGspilocxy624lrUABjEjAxdIGqxbvuY6WkRKhIG2LSHE5uHtdqOXyW07Ejh9jAzTROUIt4lDF4Gi_kZTYgeZwHXrNbIN33daYMUVOhuiXwX9eT0vrbx2W6WlRRCDhtpRN2"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline-sm text-on-surface">8-bit Verilog Counter</h4>
+<span class="font-technical-code text-primary text-[10px] border border-primary px-2 py-1">VLSI</span>
+</div>
+<p class="text-on-surface-variant mb-6">Synchronous counter design implemented in Verilog with comprehensive testbench simulation.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">link</span>
+<span class="material-symbols-outlined text-primary">code</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lab Gallery -->
+<div class="pt-16 border-t border-outline-variant/20" id="lab">
+<h3 class="font-headline-md text-primary mb-12">LAB_ENVIRONMENT</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square glass-card overflow-hidden opacity-100">
+<img alt="Lab 1" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp5BeWcj0LNZI8RlQKROelzcJRLMTun3VOeftV-tSJdYaG4-7kkLE9AEIBjs6JuwGcARIefqwWFtJRXgaext0oe4ta1nMSburhr0HizovbDqbnuCm-EY_lF48e8e0gaY7J5raW3q4XUitymrbicodlqWGqmeneTyGx3wLqclRIzBH8Wnny-g6ydHeWtrYtUNdl_jguw_GkH8Gv4fRcjVgvLQEzmLlCq4QDzoIK5BC2n2fxBM1mlHY4C7BKFlyD9Ny0ZqeOvg7vpZiU"/>
+</div>
+<div class="aspect-square glass-card overflow-hidden opacity-100">
+<img alt="Lab 2" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArRTH_lhGy9Zu5Dfqg-VZh4NNlvAaBapFbtB3dhfefG6aB-Z2O_KreRrXk4sEni6ex7Y8BU6kGensycLF4qJOpWarfNkrwEPTtYsnC2jPlwdNNgpCO5LnKhXxFW8E3Hx8GaJADCBdQfTisH0bDkWwploqyzrx0uIFNsm8Gy6RLZShMsiMFvsciXp9YJ5CCDXLG60AnQDYmKdLZW8AqgOEa3RBSIrHZ-FmEFqPwaQ833OMKpFgAulbQ7rOMR5sqvvag2NwRcILm8-J2"/>
+</div>
+<div class="aspect-square glass-card overflow-hidden opacity-100">
+<img alt="Lab 3" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgowg2O-dvrzwh_Nwh4pQxJLpmrQ6WKWegm3c3ie4IFVSFFr5qMEwuqUCHZUcPDHhtM0PgqiJtInW3-VTmpK-pS4ctB_pZEjLGx7Nl1r3EyhLiARfSmU2q2tTBgQUfIxmA1i0USmAgxhsC0bvUJM7-zxo8dZAcUV7Td5IRlVEjf2F0PdM-BWTvzU7u5QIGCfXr5vxsXJb530dLtLEpZ9KkdT4GymTOBJeYQGGpJZHLL7vieSkQM9vSK-DV-zGE7yTs6xmTUe3Ky49w"/>
+</div>
+<div class="aspect-square glass-card overflow-hidden opacity-100">
+<img alt="Lab 4" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIOwoxPjiPsOweNe4WBUgGZkJhrekb5mPXVCE1v5XEuuIK_AQVnErujfI91T1Bwbr1Hn334SnXmmOnflw7CW1-haJnk_i4jgfWygdQFfIWl6nbRkB9IeY44p26QF5Sh1Wi5ZMKEcA15x_BzWb5siKKXoAtoAcDKL_Fg3_EA39lBpJEnEEL6L-HNrqF-aGjWQh75Q-_zwF4vJBAJ5CVbZoON0EEJU8CMn-nw2g3aOQySq2SlQ-QNmD0cm7INS5ib7l-wh_R5x6EYtnT"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Vision Section -->
+<section class="py-24 bg-primary-container/5 relative overflow-hidden" id="vision">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="inline-block px-4 py-1 border border-primary/30 rounded-full font-technical-code text-label-caps text-primary mb-8">LONG_TERM_OBJECTIVE</div>
+<h3 class="font-display-lg text-headline-md md:text-display-lg mb-8">Future Chip Designer</h3>
+<p class="max-w-2xl mx-auto font-body-lg text-on-surface-variant mb-12">
+                "Pioneering the next evolution of computational power through Moore's Law transcendence and innovative transistor architectures."
+            </p>
+<div class="relative w-full max-w-lg mx-auto aspect-square flex items-center justify-center">
+<!-- Abstract Chip Visualization -->
+<div class="absolute inset-0 border-[20px] border-outline-variant/10 rounded-xl animate-[pulse_4s_infinite]"></div>
+<div class="w-48 h-48 bg-primary/20 backdrop-blur-3xl rounded-lg flex items-center justify-center relative">
+<div class="absolute inset-0 border-2 border-primary/40 animate-[spin_10s_linear_infinite]"></div>
+<span class="material-symbols-outlined text-primary text-[80px] glow-text">memory</span>
+</div>
+<!-- Flying nodes -->
+<div class="absolute top-0 left-0 w-4 h-4 bg-primary rounded-full node-pulse"></div>
+<div class="absolute bottom-10 right-0 w-3 h-3 bg-secondary rounded-full node-pulse" style="animation-delay: 1s;"></div>
+<div class="absolute top-20 right-10 w-2 h-2 bg-primary rounded-full node-pulse" style="animation-delay: 0.5s;"></div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+<div>
+<h3 class="font-headline-md text-primary mb-8">ESTABLISH_LINK</h3>
+<p class="font-body-lg text-on-surface-variant mb-12">Open for collaborations in VLSI Research, Hardware Development, or Internships.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 glass-card flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background transition-all opacity-100">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<div class="font-technical-code text-[10px] opacity-60">EMAIL</div>
+<div class="text-on-surface">contact@pranav-yelkoor.dev</div>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 glass-card flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background transition-all opacity-100">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<div class="font-technical-code text-[10px] opacity-60">LOCATION</div>
+<div class="text-on-surface">Bangalore, India</div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 opacity-100">
+<form class="space-y-8">
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline-variant/50 focus:border-primary py-3 outline-none transition-all placeholder:opacity-40" id="name" placeholder="IDENTIFICATION (NAME)" type="text"/>
+</div>
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline-variant/50 focus:border-primary py-3 outline-none transition-all placeholder:opacity-40" id="email" placeholder="COMMUNICATION_ENDPOINT (EMAIL)" type="email"/>
+</div>
+<div class="relative">
+<textarea class="w-full bg-transparent border-b border-outline-variant/50 focus:border-primary py-3 outline-none transition-all placeholder:opacity-40" id="message" placeholder="DATA_PACKET (MESSAGE)" rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-bold font-technical-code text-label-caps hover:brightness-110 active:scale-[0.98] transition-all">TRANSMIT_MESSAGE</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-outline-variant/20 relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary before:to-transparent bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter max-w-container-max mx-auto">
+<div class="font-headline-sm text-primary">PYV_ENGINEERING</div>
+<div class="font-technical-code text-label-caps text-on-tertiary-fixed-variant">
+                © 2024 PRANAV YELKOOR V. // SEMICONDUCTOR ARCHITECT
+            </div>
+<div class="flex gap-8 font-technical-code text-label-caps">
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:drop-shadow-[0_0_8px_rgba(220,20,60,0.6)] transition-all" href="#">GitHub</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:drop-shadow-[0_0_8px_rgba(220,20,60,0.6)] transition-all" href="#">LinkedIn</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:drop-shadow-[0_0_8px_rgba(220,20,60,0.6)] transition-all" href="#">Scholar</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for scroll reveals
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.glass-card').forEach(card => observer.observe(card));
+        });
+    </script>
+</body></html>
